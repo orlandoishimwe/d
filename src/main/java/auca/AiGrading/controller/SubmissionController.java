@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import org.hibernate.query.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,7 +33,8 @@ public class SubmissionController {
     @PostMapping ("/save")
     public ResponseEntity<String> save(@RequestBody Submission submission) {
         String message = submissionServ.save(submission);
-        if (message.equals("Submission cannot be in the past")) {
+        if (message.equals("Submission date cannot be in the past")
+                || message.equals("Submission date is required")) {
             return new ResponseEntity<>(message, HttpStatus.BAD_REQUEST);
         } else if (message.equals("Examiner already has a submission to review on that date")) {
             return new ResponseEntity<>(message, HttpStatus.CONFLICT);
@@ -85,7 +85,7 @@ public class SubmissionController {
         }
     }
 
-    @PutMapping ("/{id}/status")
+    @PatchMapping ("/{id}/status")
     public ResponseEntity<String> updateStatus(@PathVariable UUID id, @RequestParam SubmissionStatus status) {
         String message = submissionServ.updateStatus(id, status);
         if (message.contains("does not exist")) {

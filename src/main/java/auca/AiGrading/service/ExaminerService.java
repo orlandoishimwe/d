@@ -49,7 +49,6 @@ public class ExaminerService {
         existing.setFirstName(examiner.getFirstName());
         existing.setLastName(examiner.getLastName());
         existing.setEmail(examiner.getEmail());
-        existing.setCourse(examiner.getCourse());
         examinerRepo.save(existing);
         return "Examiner updated successfully";
     }
@@ -68,7 +67,7 @@ public class ExaminerService {
 
     @Transactional 
     public String addDiscipline(UUID examinerId, UUID disciplineId) {
-        Optional<Examiner> foundExaminer = examinerRepo.findById(disciplineId);
+        Optional<Examiner> foundExaminer = examinerRepo.findById(examinerId);
         if (foundExaminer.isEmpty()) {
             return "The examiner with that id does not exist";
         }
@@ -103,7 +102,7 @@ public class ExaminerService {
 
         boolean isOwnCourse = examiner.getCourse() != null
                 && examiner.getCourse().getId().equals(course.getId());
-        if (isOwnCourse && examinerRepo.existsByCourse(course)) {
+        if (!isOwnCourse && examinerRepo.existsByCourse(course)) {
             return "That course is taken by another examiner";
         }
         examiner.setCourse(course);

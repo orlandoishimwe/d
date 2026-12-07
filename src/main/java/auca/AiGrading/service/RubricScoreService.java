@@ -46,6 +46,6 @@ public class RubricScoreService {
             return "The rubric score with that id does not exist";
         }
         rubricScoreRepo.deleteById(id);
-        return "The rubric score deleted successfully";
+        return "Rubric score deleted successfully";
     }
 }

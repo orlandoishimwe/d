@@ -26,7 +26,7 @@ public class RubricScoreController {
     private RubricScoreService rubricScoreServ;
 
     @PostMapping ("/save")
-    public ResponseEntity<String> save(@PathVariable UUID submissionId, @RequestBody RubricScore rubricScore) {
+    public ResponseEntity<String> save(@RequestParam UUID submissionId, @RequestBody RubricScore rubricScore) {
         String message = rubricScoreServ.save(submissionId, rubricScore);
         if (message.contains("does not exist")) {
             return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
@@ -38,7 +38,7 @@ public class RubricScoreController {
     }
 
     @GetMapping ("/student/{studentNumber}")
-    public List<RubricScore> getByStudentNumber(@RequestParam String studentNumber) {
+    public List<RubricScore> getByStudentNumber(@PathVariable String studentNumber) {
         return rubricScoreServ.getByStudentNumber(studentNumber);
     }
 

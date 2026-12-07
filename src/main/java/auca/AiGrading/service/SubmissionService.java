@@ -26,6 +26,9 @@ public class SubmissionService {
     private RubricScoreRepository rubricScoreRepo;
 
     public String save(Submission submission) {
+        if (submission.getSubmittedDate() == null) {
+            return "Submission date is required";
+        }
         if (submission.getSubmittedDate().isBefore(LocalDate.now())) {
             return "Submission date cannot be in the past";
         }
