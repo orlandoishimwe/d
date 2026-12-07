@@ -5,9 +5,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.Optional;
 
-import org.hibernate.query.Page;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.data.autoconfigure.web.DataWebProperties.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,10 +16,8 @@ import auca.AiGrading.repository.SubmissionRepository;
 
 @Service 
 public class SubmissionService {
-
     @Autowired 
     private SubmissionRepository submissionRepo;
-
     @Autowired 
     private RubricScoreRepository rubricScoreRepo;
 
@@ -84,7 +80,6 @@ public class SubmissionService {
         ) {
             allowed = true;
         }
-
         if (!allowed) {
             return "Cannot change the status from " + current + " to " + newStatus;
         }
