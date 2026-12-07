@@ -14,18 +14,18 @@ BEGIN
         (d_math, 'Mathematics'), (d_essay, 'Essay Writing'),
         (d_prog, 'Programming'), (d_sci, 'Science');
     INSERT INTO course (id, course_number, name) VALUES
-        (c101, 101, 'Calculus I'), (c102, 102, 'Academic Writing'),
+        (c101, 101, 'Multivariable'), (c102, 102, 'Academic Writing'),
         (c103, 103, 'Java Programming'), (c104, 104, 'General Science');
     INSERT INTO student (id, first_name, last_name, student_number, email) VALUES
         (s1, 'Orlando', 'Havugintwari', '27281', 'orlando@example.com'),
-        (s2, 'Grace',   'Havugintwari', '27282', 'grace@example.com'),
-        (s3, 'Aline',   'Uwase',        '27283', 'aline@example.com'),
-        (s4, 'Eric',    'Mugisha',      '27284', 'eric@example.com'),
+        (s2, 'Grace',   'Mutoni', '27282', 'grace@example.com'),
+        (s3, 'Mariam',   'Uwase',        '27283', 'mariam@example.com'),
+        (s4, 'Eric',    'Manirakiza',      '27284', 'eric@example.com'),
         (s5, 'Divine',  'Ingabire',     '27285', 'divine@example.com');
     INSERT INTO examiner (id, first_name, last_name, email, course_id) VALUES
-        (e1, 'Patrick', 'Dushimimana', 'patrick@example.com', c103),
-        (e2, 'Claire',  'Mukamana',    'claire@example.com',  c102),
-        (e3, 'Jean',    'Habimana',    'jean@example.com',    c101);
+        (e1, 'Serge', 'Dushimimana', 'serge@example.com', c103),
+        (e2, 'Claire',  'Kalisa',    'claire@example.com',  c102),
+        (e3, 'Jean',    'Baptiste',    'jean@example.com',    c101);
     INSERT INTO examiner_discipline (examiner_id, discipline_id) VALUES
         (e1, d_prog), (e1, d_math),
         (e2, d_essay),
